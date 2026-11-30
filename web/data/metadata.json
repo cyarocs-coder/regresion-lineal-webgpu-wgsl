@@ -1,0 +1,12 @@
+{
+  "bike": {
+    "name": "Bike Sharing Demand",
+    "N": 17379,
+    "D": 6
+  },
+  "news": {
+    "name": "Online News Popularity",
+    "N": 39644,
+    "D": 59
+  }
+}

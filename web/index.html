@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Benchmark Regresión Lineal: WebGPU (WGSL) vs TensorFlow.js</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 1150px; margin: 2rem auto; padding: 0 1rem; color: #1e293b; background: #f8fafc; }
+        h1 { font-size: 1.45rem; color: #0f172a; }
+        .controls { display: flex; gap: 1rem; flex-wrap: wrap; background: #fff; padding: 1.2rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); align-items: end; }
+        label { display: flex; flex-direction: column; font-size: 0.85rem; font-weight: 600; gap: 0.3rem; }
+        select, input, button { padding: 0.5rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; }
+        button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        button.secondary { background: #0f766e; }
+        button.secondary:hover { background: #115e59; }
+        #status { margin: 1rem 0; font-weight: 500; color: #334155; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-size: 0.85rem; }
+        th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <h1>Regresión Lineal Vectorizada: WebGPU Nativo (WGSL) vs TensorFlow.js</h1>
+    <div class="controls">
+        <label>Escenario / Dataset:
+            <select id="selectScenario">
+                <option value="syn_1000_10">Sintético: N = 1,000 | D = 10</option>
+                <option value="syn_10000_10">Sintético: N = 10,000 | D = 10</option>
+                <option value="syn_100000_10">Sintético: N = 100,000 | D = 10</option>
+                <option value="syn_100000_50" selected>Sintético: N = 100,000 | D = 50</option>
+                <option value="syn_100000_100">Sintético: N = 100,000 | D = 100</option>
+                <option value="syn_1000000_50">Sintético: N = 1,000,000 | D = 50</option>
+                <option value="real_bike">Real: Bike Sharing Demand (N=17,379 | D=6)</option>
+                <option value="real_news">Real: Online News Popularity (N=39,644 | D=59)</option>
+            </select>
+        </label>
+        <label>Épocas:
+            <input type="number" id="inputEpochs" value="100" min="10" max="1000">
+        </label>
+        <button id="btnRun">Ejecutar Escenario</button>
+        <button id="btnSuite" class="secondary">Ejecutar Suite Completa (8 Pruebas)</button>
+    </div>
+    <p id="status">Listo para ejecutar.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Dataset / Escenario</th>
+                <th>N × D</th>
+                <th>Init/Shader</th>
+                <th>Transfer CPU→GPU</th>
+                <th>WebGPU Total (ms/ép)</th>
+                <th>TF.js WebGL (ms/ép)</th>
+                <th>Speedup (S)</th>
+                <th>MSE (WGPU / TFJS)</th>
+                <th>R²</th>
+            </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+    </table>
+    <script src="./app.js"></script>
+</body>
+</html>
